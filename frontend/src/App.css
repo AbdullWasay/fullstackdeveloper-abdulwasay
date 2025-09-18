@@ -1,0 +1,10 @@
+/*
+ * App Component Styles
+ *
+ * All authentication and component styles have been moved to organized CSS files:
+ * - /styles/variables.css - CSS custom properties and design tokens
+ * - /styles/global.css - Global styles and utility classes
+ * - /styles/auth.css - Authentication component styles
+ *
+ * This file is kept for any App-specific styles that don't belong elsewhere.
+ */

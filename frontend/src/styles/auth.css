@@ -1,0 +1,303 @@
+/* Authentication Pages Styles */
+
+/* Main container for auth pages */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #257482;
+  padding: 1rem;
+  
+}
+
+/* Auth card container */
+.auth-card {
+  background: #114557;
+  border-radius: 1.5rem;
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 28rem;
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle background pattern */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(77, 182, 172, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(38, 166, 154, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Title styling */
+.auth-title {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.025em;
+  position: relative;
+  z-index: 1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+/* Subtitle styling */
+.auth-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+}
+
+/* Form container */
+.auth-form {
+  position: relative;
+  z-index: 1;
+}
+
+/* Input group container */
+.input-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+/* Input icon styling */
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.6);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Input field styling */
+.auth-input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.125rem solid rgba(255, 255, 255, 0.2);
+  border-radius: 3rem;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+}
+
+.auth-input:focus {
+  border-color: #4db6ac;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem rgba(77, 182, 172, 0.3);
+  transform: translateY(-0.0625rem);
+}
+
+.auth-input:hover:not(:focus) {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Links container */
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.5rem 0;
+  font-size: 0.875rem;
+}
+
+/* Individual link styling */
+.auth-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 400;
+}
+
+.auth-link:hover {
+  color: #4db6ac;
+  text-decoration: none;
+}
+
+/* Submit button styling */
+.auth-button {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: #63cacb;
+  color: white;
+  border: none;
+  border-radius: 3rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+  text-transform: capitalize;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.auth-button:hover::before {
+  left: 100%;
+}
+
+.auth-button:hover {
+  background: linear-gradient(135deg, #26a69a 0%, #00695c 100%);
+  transform: translateY(-0.125rem);
+  box-shadow: 0 0.75rem 2rem rgba(77, 182, 172, 0.4);
+}
+
+.auth-button:active {
+  transform: translateY(0);
+}
+
+.auth-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-button:disabled:hover {
+  background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+  box-shadow: none;
+}
+
+/* Error message styling */
+.error-message {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: white;
+  padding: 0.875rem 1.25rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0.25rem 1rem rgba(244, 67, 54, 0.3);
+}
+
+/* Success message styling */
+.success-message {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+  color: white;
+  padding: 0.875rem 1.25rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0.25rem 1rem rgba(76, 175, 80, 0.3);
+}
+
+/* Loading spinner */
+.loading-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 0.125rem solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+  margin-right: 0.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 48rem) {
+  .auth-card {
+    padding: 2.5rem 2rem;
+    margin: 1rem;
+    max-width: 24rem;
+  }
+  
+  .auth-title {
+    font-size: 2.25rem;
+  }
+  
+  .auth-subtitle {
+    font-size: 0.9375rem;
+  }
+  
+  .input-group {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .auth-card {
+    padding: 2rem 1.5rem;
+    border-radius: 1.25rem;
+  }
+  
+  .auth-title {
+    font-size: 2rem;
+  }
+  
+  .auth-subtitle {
+    font-size: 0.875rem;
+  }
+  
+  .auth-links {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+  
+  .auth-input {
+    padding: 0.875rem 0.875rem 0.875rem 2.75rem;
+  }
+  
+  .input-icon {
+    left: 0.875rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .auth-container {
+    padding: 0.5rem;
+  }
+  
+  .auth-card {
+    padding: 1.5rem 1.25rem;
+  }
+  
+  .auth-title {
+    font-size: 1.75rem;
+  }
+}

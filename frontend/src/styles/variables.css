@@ -1,0 +1,18 @@
+/* CSS Custom Properties (Variables) - Only Used Variables */
+
+:root {
+  /* Primary Colors */
+  --color-primary: #3e7985;
+  --color-primary-dark: #26a69a;
+
+  /* Status Colors */
+  --color-success: #4caf50;
+
+  /* KPI Colors */
+  --kpi-bg: #dff7fc;
+  --kpi-textcolor-green: #3e7985;
+  --kpi-textcolor-red: #ff3131;
+
+  /* Typography */
+  --font-family-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}

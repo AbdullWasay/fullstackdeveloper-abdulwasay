@@ -1,0 +1,23 @@
+/* 
+ * Main Styles Entry Point
+ * 
+ * This file imports all the organized CSS files in the correct order.
+ * Import this single file in your main App.js instead of individual CSS files.
+ */
+
+/* 1. CSS Variables and Design Tokens */
+@import './variables.css';
+
+/* 2. Global Styles and Reset */
+@import './global.css';
+
+/* 3. Component-specific Styles */
+@import './auth.css';
+@import './dashboard.css';
+
+/*
+ * Future component styles can be added here:
+ * @import './navigation.css';
+ * @import './forms.css';
+ * etc.
+ */
