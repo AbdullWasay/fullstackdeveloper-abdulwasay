@@ -20,7 +20,7 @@ apiClient.interceptors.request.use(
   }
 );
 
-// Response interceptor to handle auth errors
+// Response interceptor to handle auth errorss
 apiClient.interceptors.response.use(
   (response) => {
     return response;
@@ -36,3 +36,4 @@ apiClient.interceptors.response.use(
 );
 
 export default apiClient;
+
