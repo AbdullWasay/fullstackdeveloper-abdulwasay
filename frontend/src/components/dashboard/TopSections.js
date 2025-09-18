@@ -1,5 +1,5 @@
-import axios from 'axios';
 import { useEffect, useState } from 'react';
+import apiClient from '../../utils/api';
 import Chart from './Chart';
 
 const TopSections = ({ refreshTrigger }) => {
@@ -17,10 +17,10 @@ const TopSections = ({ refreshTrigger }) => {
     try {
       setLoading(true);
       const [urlsRes, ipsRes, methodsRes, osRes] = await Promise.all([
-        axios.get(`${process.env.REACT_APP_API_URL}/analytics/top-urls`),
-        axios.get(`${process.env.REACT_APP_API_URL}/analytics/top-ips`),
-        axios.get(`${process.env.REACT_APP_API_URL}/analytics/method-breakdown`),
-        axios.get(`${process.env.REACT_APP_API_URL}/analytics/os-breakdown`)
+        apiClient.get('/analytics/top-urls'),
+        apiClient.get('/analytics/top-ips'),
+        apiClient.get('/analytics/method-breakdown'),
+        apiClient.get('/analytics/os-breakdown')
       ]);
 
       if (urlsRes.data.success) setTopUrls(urlsRes.data.data);

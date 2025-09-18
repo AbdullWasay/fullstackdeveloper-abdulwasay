@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import apiClient from '../utils/api';
 
 const AuthContext = createContext();
 
@@ -12,25 +13,17 @@ export const useAuth = () => {
 };
 
 export const AuthProvider = ({ children }) => {
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [token, setToken] = useState(localStorage.getItem('token'));
-
-  // Configure axios defaults
-  useEffect(() => {
-    if (token) {
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-    } else {
-      delete axios.defaults.headers.common['Authorization'];
-    }
-  }, [token]);
 
   // Check if user is authenticated on app load
   useEffect(() => {
     const checkAuth = async () => {
       if (token) {
         try {
-          const response = await axios.get(`${process.env.REACT_APP_API_URL}/auth/verify`);
+          const response = await apiClient.get('/auth/verify');
           if (response.data.success) {
             setUser(response.data.data.user);
           } else {
@@ -50,9 +43,25 @@ export const AuthProvider = ({ children }) => {
     checkAuth();
   }, [token]);
 
+  // Listen for storage events (when token is cleared by API interceptor)
+  useEffect(() => {
+    const handleStorageChange = () => {
+      const currentToken = localStorage.getItem('token');
+      if (!currentToken && token) {
+        // Token was cleared, update state and redirect
+        setToken(null);
+        setUser(null);
+        navigate('/signin');
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, [token, navigate]);
+
   const login = async (email, password) => {
     try {
-      const response = await axios.post(`${process.env.REACT_APP_API_URL}/auth/login`, {
+      const response = await apiClient.post('/auth/login', {
         email,
         password
       });
@@ -74,7 +83,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (email, password) => {
     try {
-      const response = await axios.post(`${process.env.REACT_APP_API_URL}/auth/register`, {
+      const response = await apiClient.post('/auth/register', {
         email,
         password
       });
@@ -98,7 +107,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('token');
     setToken(null);
     setUser(null);
-    delete axios.defaults.headers.common['Authorization'];
+    navigate('/signin');
   };
 
   const value = {

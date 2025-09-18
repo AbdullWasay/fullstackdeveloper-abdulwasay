@@ -1,5 +1,5 @@
-import axios from 'axios';
 import { useEffect, useState } from 'react';
+import apiClient from '../../utils/api';
 
 const KPICards = ({ refreshTrigger }) => {
   const [kpiData, setKpiData] = useState({
@@ -17,7 +17,7 @@ const KPICards = ({ refreshTrigger }) => {
   const fetchKPIData = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${process.env.REACT_APP_API_URL}/analytics/kpi`);
+      const response = await apiClient.get('/analytics/kpi');
       if (response.data.success) {
         setKpiData(response.data.data);
       }

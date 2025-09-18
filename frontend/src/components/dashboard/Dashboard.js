@@ -37,7 +37,7 @@ const Dashboard = () => {
           {/* KPI Cards */}
           <KPICards refreshTrigger={refreshTrigger} />
 
-        
+
 
           {/* Log Table with Filters */}
           <LogTable refreshTrigger={refreshTrigger} />

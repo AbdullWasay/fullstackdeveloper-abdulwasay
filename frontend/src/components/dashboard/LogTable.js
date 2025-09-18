@@ -1,5 +1,5 @@
-import axios from 'axios';
 import { useEffect, useState } from 'react';
+import apiClient from '../../utils/api';
 
 const LogTable = ({ refreshTrigger }) => {
   const [logs, setLogs] = useState([]);
@@ -33,9 +33,7 @@ const LogTable = ({ refreshTrigger }) => {
         )
       });
 
-      const response = await axios.get(
-        `${process.env.REACT_APP_API_URL}/analytics/logs?${params}`
-      );
+      const response = await apiClient.get(`/analytics/logs?${params}`);
 
       if (response.data.success) {
         setLogs(response.data.data.logs);
@@ -164,12 +162,12 @@ const LogTable = ({ refreshTrigger }) => {
             >
               Previous
             </button>
-            
+
             <span className="pagination-info">
-              Page {pagination.page} of {pagination.totalPages} 
+              Page {pagination.page} of {pagination.totalPages}
               ({pagination.totalCount} total entries)
             </span>
-            
+
             <button
               onClick={() => handlePageChange(pagination.page + 1)}
               disabled={pagination.page >= pagination.totalPages}

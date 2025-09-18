@@ -1,5 +1,5 @@
-import axios from 'axios';
 import { useState } from 'react';
+import apiClient from '../../utils/api';
 
 const FileUpload = ({ onUploadSuccess }) => {
   const [file, setFile] = useState(null);
@@ -34,15 +34,11 @@ const FileUpload = ({ onUploadSuccess }) => {
     formData.append('logFile', file);
 
     try {
-      const response = await axios.post(
-        `${process.env.REACT_APP_API_URL}/upload/log`,
-        formData,
-        {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          },
-        }
-      );
+      const response = await apiClient.post('/upload/log', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
 
       if (response.data.success) {
         setUploadResult(response.data.data);
